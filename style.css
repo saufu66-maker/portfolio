@@ -864,6 +864,7 @@ section {
   box-shadow: 0 30px 50px -30px rgba(10, 45, 36, 0.65);
 }
 
+.price-card-featured h3,
 .price-card-featured .price-value {
   color: #fff;
 }
@@ -875,19 +876,6 @@ section {
 
 .price-card-featured li::before {
   color: var(--accent-bright);
-}
-
-.price-badge {
-  align-self: flex-start;
-  margin-bottom: 13px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: var(--accent-bright);
-  color: var(--ink);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .price-note {
