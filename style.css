@@ -224,6 +224,17 @@ section {
   background: #fba55f;
 }
 
+.btn-outline-light {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #fff;
+}
+
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
 .btn-lg {
   min-height: 54px;
   padding: 15px 28px;
@@ -1137,6 +1148,18 @@ section {
 
 .site-footer .logo-dot {
   color: var(--accent-bright);
+}
+
+.footer-phone {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.footer-phone:hover {
+  text-decoration-color: currentColor;
 }
 
 .footer-note {
