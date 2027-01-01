@@ -1,0 +1,480 @@
+/* Стили страницы-портфолио. Дизайн-система: Swiss/minimal, зелёный + оранжевый CTA. */
+
+:root {
+  --primary: #059669;
+  --primary-dark: #064e3b;
+  --accent: #ea580c;
+  --bg: #ecfdf5;
+  --fg: #064e3b;
+  --card: #ffffff;
+  --muted-fg: #475569;
+  --border: #a7f3d0;
+  --line: #d1fae5;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+body {
+  font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--fg);
+  background: var(--bg);
+}
+
+.mono {
+  font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+h1 {
+  font-size: clamp(32px, 5vw, 56px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(24px, 3.5vw, 36px);
+  margin-bottom: 16px;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: 19px;
+  margin-bottom: 6px;
+}
+
+section {
+  padding: 64px 0;
+  scroll-margin-top: 70px;
+}
+
+.step-label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.section-note {
+  color: var(--muted-fg);
+  max-width: 640px;
+  margin-bottom: 28px;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(236, 253, 245, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 60px;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--primary-dark);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.logo-dot {
+  color: var(--accent);
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.nav a {
+  color: var(--muted-fg);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.nav a:hover {
+  color: var(--primary-dark);
+}
+
+.nav-cta {
+  color: #fff !important;
+  background: var(--primary);
+  padding: 8px 16px;
+  border-radius: 999px;
+}
+
+.nav-cta:hover {
+  opacity: 0.9;
+}
+
+/* ---------- Hero ---------- */
+
+#hero {
+  padding: 88px 0 72px;
+}
+
+.hero-tag {
+  display: inline-block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary);
+  border: 1px solid var(--border);
+  background: var(--card);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 22px;
+}
+
+.hl {
+  color: var(--accent);
+}
+
+.hero-sub {
+  font-size: clamp(17px, 2vw, 20px);
+  color: var(--muted-fg);
+  max-width: 640px;
+  margin: 20px 0 32px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.hero-meta {
+  font-size: 15px;
+  color: var(--muted-fg);
+}
+
+.hero-meta .mono {
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-block;
+  padding: 15px 28px;
+  border-radius: var(--radius);
+  font-size: 17px;
+  font-weight: 600;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.btn:focus-visible,
+.nav a:focus-visible,
+.work-card:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+.btn-lg {
+  padding: 18px 34px;
+  font-size: 18px;
+}
+
+/* ---------- Примеры ---------- */
+
+.work-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.work-card {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.work-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(6, 78, 59, 0.12);
+}
+
+.work-card img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: top center;
+  border-bottom: 1px solid var(--line);
+}
+
+.work-info {
+  padding: 18px;
+}
+
+.work-info p {
+  color: var(--muted-fg);
+  font-size: 15px;
+}
+
+.work-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* ---------- Цены ---------- */
+
+#prices {
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.price-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.price-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px 24px;
+  background: var(--bg);
+}
+
+.price-card-featured {
+  border: 2px solid var(--accent);
+  background: #fff7ed;
+}
+
+.price-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #fff;
+  background: var(--accent);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.price-value {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin: 8px 0 14px;
+}
+
+.price-card ul {
+  list-style: none;
+}
+
+.price-card li {
+  padding: 7px 0 7px 26px;
+  position: relative;
+  font-size: 15px;
+  color: var(--muted-fg);
+  border-top: 1px dashed var(--line);
+}
+
+.price-card li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.price-note {
+  margin-top: 22px;
+  font-size: 15px;
+  color: var(--muted-fg);
+}
+
+/* ---------- Процесс ---------- */
+
+.process {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 26px;
+  max-width: 760px;
+}
+
+.process li {
+  display: flex;
+  gap: 18px;
+}
+
+.process-num {
+  flex: 0 0 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 50%;
+}
+
+.process p {
+  color: var(--muted-fg);
+  font-size: 16px;
+}
+
+/* ---------- Контакт ---------- */
+
+#contact {
+  background: var(--primary-dark);
+  color: #fff;
+}
+
+#contact .step-label {
+  color: #6ee7b7;
+}
+
+#contact .section-note {
+  color: #a7f3d0;
+}
+
+.contact-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+#contact .btn-ghost {
+  color: #fff;
+  border-color: #6ee7b7;
+}
+
+/* ---------- Футер ---------- */
+
+.site-footer {
+  background: #022c22;
+  color: #a7f3d0;
+  padding: 32px 0;
+  font-size: 15px;
+}
+
+.site-footer .mono {
+  font-weight: 700;
+  color: #fff;
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.site-footer a {
+  color: #fff;
+}
+
+.footer-note {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #6ee7b7;
+}
+
+/* ---------- Десктоп ---------- */
+
+@media (min-width: 768px) {
+  .work-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .price-cards {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+  }
+
+  .process {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+
+  section {
+    padding: 80px 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav a:not(.nav-cta) {
+    display: none;
+  }
+}
